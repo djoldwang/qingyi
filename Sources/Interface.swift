@@ -383,7 +383,7 @@ struct TranslationCard: View {
                 }
                 else if state.services.isEmpty {
                     Button {
-                        NSPasteboard.general.clearContents(); NSPasteboard.general.setString(state.text, forType: .string)
+                        ClipboardText.copy(state.text)
                     } label: { Image(systemName: "doc.on.doc").frame(width: 24, height: 24) }
                     .help("复制\(state.operation.resultName)").accessibilityLabel("复制\(state.operation.resultName)").disabled(!state.complete)
                 }

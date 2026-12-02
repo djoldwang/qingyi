@@ -15,11 +15,16 @@ ditto --norsrc --noextattr "$qingyi_base" "$qingyi_next"
 qingyi_build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$qingyi_next/Contents/Info.plist")
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $((qingyi_build + 1))" "$qingyi_next/Contents/Info.plist"
 codesign --force --sign "$qingyi_identity" --keychain "$qingyi_keychain" \
-  --timestamp=none --identifier com.laowang.qingyi \
+  --timestamp=none --options runtime --identifier com.laowang.qingyi \
   --requirements "=designated => $qingyi_requirement" "$qingyi_next"
 for qingyi_app in "$qingyi_base" "$qingyi_next"; do
   codesign --verify --strict -R "=$qingyi_requirement" "$qingyi_app"
+  qingyi_details="$(codesign -d --verbose=4 "$qingyi_app" 2>&1)"
+  [[ "$qingyi_details" == *'flags=0x10000(runtime)'* ]]
+  qingyi_entitlements="$(codesign -d --entitlements - "$qingyi_app" 2>&1 | sed '/^Executable=/d')"
+  test -z "$qingyi_entitlements"
 done
+echo 'PASS both builds enable Hardened Runtime without entitlements'
 echo 'PASS both builds validate against the same certificate-pinned application identity'
 qingyi_base_dr="$(codesign -d -r- "$qingyi_base" 2>&1 | awk '/designated =>/{sub(/^# /, "");print}')"
 qingyi_next_dr="$(codesign -d -r- "$qingyi_next" 2>&1 | awk '/designated =>/{sub(/^# /, "");print}')"

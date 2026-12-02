@@ -146,6 +146,7 @@ struct QingyiTests {
             await screenshotTests()
             print("\(passed) passed, \(failed) failed"); exit(failed == 0 ? 0 : 1)
         }
+        clipboardTextTests()
         await builtinTranslationTests()
         await youdaoDirectTests()
         await youdaoFastTests()

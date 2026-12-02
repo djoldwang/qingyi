@@ -11,8 +11,7 @@ struct ServiceTranslationResult: Identifiable, Equatable {
     var result = BuiltinTranslationResult(text: "")
 
     @MainActor func copy(to pasteboard: NSPasteboard) {
-        pasteboard.clearContents()
-        pasteboard.setString(result.copyText, forType: .string)
+        ClipboardText.copy(result.copyText, to: pasteboard)
     }
 }
 

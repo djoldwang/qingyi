@@ -34,6 +34,7 @@ xcrun swiftc -D QINGYI_TESTING -swift-version 5 -target arm64-apple-macos14.0 -m
   "$qingyi_root/Sources/SettingsReturn.swift" \
   "$qingyi_root/Tests/SettingsTests.swift" \
   "$qingyi_root/Tests/ReleaseTests.swift" \
+  "$qingyi_root/Sources/ClipboardText.swift" "$qingyi_root/Tests/ClipboardTextTests.swift" \
   "$qingyi_root/Tests/PolishingTests.swift" \
   "$qingyi_root/Tests/AITextSettingsTests.swift" \
   "$qingyi_root/Tests/AIActionTests.swift" \

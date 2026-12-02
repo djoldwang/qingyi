@@ -20,7 +20,7 @@ if [ -f "$qingyi_root/Resources/AppIcon.icns" ]; then cp "$qingyi_root/Resources
 cp "$qingyi_root/LICENSE" "$qingyi_root/THIRD_PARTY_NOTICES.md" "$qingyi_root/RELICENSING.md" "$qingyi_app/Contents/Resources/"
 # Sign on a local temporary volume: File Provider adds incompatible FinderInfo in Documents.
 codesign --force --sign "$qingyi_identity" --keychain "$qingyi_keychain" \
-  --timestamp=none --identifier com.laowang.qingyi \
+  --timestamp=none --options runtime --identifier com.laowang.qingyi \
   --requirements "=designated => $qingyi_requirement" "$qingyi_app"
 codesign --verify --strict -R "=$qingyi_requirement" "$qingyi_app"
 ditto -c -k --keepParent --norsrc --noextattr "$qingyi_app" "${qingyi_output%.app}-macOS.zip"
